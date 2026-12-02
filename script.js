@@ -156,23 +156,54 @@
   cakeHintBtn.addEventListener('click', toggleCandles);
 
   /* =========================================================
-     4. PHOTO GALLERY LIGHTBOX
+     4. PHOTO GALLERY LIGHTBOX WITH CAROUSEL NAVIGATION & SWIPE
      ========================================================= */
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightbox-img');
   const lightboxCaption = document.getElementById('lightbox-caption');
   const lightboxClose = document.getElementById('lightbox-close');
+  const lightboxPrev = document.getElementById('lightbox-prev');
+  const lightboxNext = document.getElementById('lightbox-next');
 
-  document.querySelectorAll('.moment-card, .mini-polaroid').forEach((card) => {
-    card.addEventListener('click', () => {
-      const img = card.querySelector('img');
-      if (!img) return;
-      lightboxImg.src = img.src;
-      lightboxImg.alt = img.alt;
-      lightboxCaption.textContent = card.dataset.caption || '';
-      lightbox.classList.add('is-active');
-    });
+  const galleryCards = Array.from(document.querySelectorAll('.moment-card, .mini-polaroid'));
+  let currentPhotoIdx = 0;
+
+  function showLightboxAt(index) {
+    if (!galleryCards.length) return;
+    currentPhotoIdx = (index + galleryCards.length) % galleryCards.length;
+    const card = galleryCards[currentPhotoIdx];
+    const img = card.querySelector('img');
+    if (!img) return;
+    lightboxImg.src = img.src;
+    lightboxImg.alt = img.alt;
+    lightboxCaption.textContent = card.dataset.caption || '';
+    lightbox.classList.add('is-active');
+  }
+
+  galleryCards.forEach((card, idx) => {
+    card.addEventListener('click', () => showLightboxAt(idx));
   });
+
+  lightboxPrev.addEventListener('click', (e) => {
+    e.stopPropagation();
+    showLightboxAt(currentPhotoIdx - 1);
+  });
+
+  lightboxNext.addEventListener('click', (e) => {
+    e.stopPropagation();
+    showLightboxAt(currentPhotoIdx + 1);
+  });
+
+  let touchStartX = 0;
+  lightbox.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+  }, { passive: true });
+  lightbox.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].screenX - touchStartX;
+    if (Math.abs(dx) > 45) {
+      showLightboxAt(dx < 0 ? currentPhotoIdx + 1 : currentPhotoIdx - 1);
+    }
+  }, { passive: true });
 
   function closeLightbox() {
     lightbox.classList.remove('is-active');
@@ -183,7 +214,10 @@
     if (e.target === lightbox) closeLightbox();
   });
   document.addEventListener('keydown', (e) => {
+    if (!lightbox.classList.contains('is-active')) return;
     if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') showLightboxAt(currentPhotoIdx - 1);
+    if (e.key === 'ArrowRight') showLightboxAt(currentPhotoIdx + 1);
   });
 
   /* =========================================================
@@ -196,7 +230,7 @@ Hoy celebro la vida de una persona increíble que tengo la suerte enorme de tene
 
 Sé que el camino en la uni no es nada fácil, que a veces hay caídas, tropiezos, cansancio y momentos que pesan... pero hoy quiero recordarte con todo el corazón que NO TE RINDAS JAMÁS, Isabella. Una caída en la uni no define lo inteligente, valiente y capaz que eres; solo es impulso para levantarte con más fuerza y llegar lejísimos. Yo sé de todo lo que estás hecha y sé que vas a lograr cada meta que te propongas.
 
-Te quiero muchísimo, amiga. Aquí voy a estar siempre firme en tu esquina para apoyarte, reírnos de todo y celebrar cada logro tuyo. ¡Disfruta tus 19 en grande! 💛✨`;
+Te quiero muchísimo. Aquí voy a estar siempre firme para apoyarte, reírnos de todo y celebrar cada logro tuyo. ¡Disfruta tus 19 en grande! 💛✨`;
 
   const envelopeIntro = document.getElementById('envelope-intro');
   const openEnvelopeBtn = document.getElementById('open-envelope-btn');
