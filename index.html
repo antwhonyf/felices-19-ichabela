@@ -49,6 +49,26 @@
   <!-- Subtle Floating Gold Sparkles Canvas -->
   <canvas id="sparkle-canvas" aria-hidden="true"></canvas>
 
+  <!-- Background Audio: Cumpleaños Feliz Venezolano + Aplausos -->
+  <audio id="audio-cumple" src="assets/audio/cumpleanos_venezolano.mp3" loop preload="auto"></audio>
+  <audio id="audio-aplausos" src="assets/audio/aplausos.mp3" preload="auto"></audio>
+
+  <!-- Mobile-friendly Welcome Tap Veil (only shown when browser requires a tap to unlock audio) -->
+  <div class="welcome-veil" id="welcome-veil" role="button" tabindex="0" aria-label="Toca para abrir tu sorpresa">
+    <div class="welcome-veil-inner">
+      <svg class="welcome-veil-star"><use href="#gold-star"></use></svg>
+      <p class="welcome-veil-eyebrow">Para Ichabela</p>
+      <h2 class="welcome-veil-title gold-gradient-text">Tienes una sorpresa esperando ✨</h2>
+      <span class="welcome-veil-cta">🎶 Toca aquí para abrirla</span>
+    </div>
+  </div>
+
+  <!-- Floating Golden Sound Button -->
+  <button class="sound-toggle-btn" id="sound-toggle-btn" type="button" aria-label="Controlar música">
+    <span class="sound-icon" id="sound-icon">🎶</span>
+    <span class="sound-label" id="sound-label">Toca para música</span>
+  </button>
+
   <main>
     <!-- =====================================================
          SCENE 1: GOLDEN INTRO ("Happy BIRTHDAY" + Ichabela 19)

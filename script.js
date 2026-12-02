@@ -124,15 +124,146 @@
   revealEls.forEach((el) => observer.observe(el));
 
   /* =========================================================
-     3. INTERACTIVE BIRTHDAY CAKE CANDLES
+     3. AUDIO (CUMPLEAÑOS VENEZOLANO + APLAUSOS) & CAKE CANDLES
      ========================================================= */
+  const audioCumple = document.getElementById('audio-cumple');
+  const audioAplausos = document.getElementById('audio-aplausos');
+  const welcomeVeil = document.getElementById('welcome-veil');
+  const soundToggleBtn = document.getElementById('sound-toggle-btn');
+  const soundIcon = document.getElementById('sound-icon');
+  const soundLabel = document.getElementById('sound-label');
+
   const cakeBtn = document.getElementById('cake-btn');
   const cakeHintBtn = document.getElementById('cake-hint-btn');
   const bonusWish = document.getElementById('bonus-wish');
+
   let candlesBlown = false;
+  let userMuted = false;
+  let audioUnlocked = false;
+  let fadeTimer = null;
+
+  if (audioCumple) audioCumple.volume = 0.78;
+  if (audioAplausos) audioAplausos.volume = 0.92;
+
+  function dismissWelcomeVeil() {
+    if (!welcomeVeil || !welcomeVeil.classList.contains('is-needed')) return;
+    welcomeVeil.classList.add('is-hiding');
+    launchGoldBurst(window.innerWidth / 2, window.innerHeight * 0.45, 55);
+    setTimeout(() => {
+      welcomeVeil.classList.remove('is-needed', 'is-hiding');
+    }, 560);
+  }
+
+  function updateSoundUI(playing, labelText, iconText) {
+    if (!soundToggleBtn) return;
+    soundIcon.textContent = iconText;
+    soundLabel.textContent = labelText;
+    soundToggleBtn.classList.toggle('is-playing', playing);
+    soundToggleBtn.classList.toggle('needs-unlock', !audioUnlocked && !userMuted);
+  }
+
+  function startCumpleSong() {
+    if (!audioCumple || userMuted || candlesBlown) return;
+    clearInterval(fadeTimer);
+    audioCumple.volume = 0.78;
+    const p = audioCumple.play();
+    if (p && typeof p.then === 'function') {
+      p.then(() => {
+        audioUnlocked = true;
+        dismissWelcomeVeil();
+        updateSoundUI(true, 'Cumpleaños Feliz 🎂', '🔊');
+      }).catch(() => {
+        // Browser blocked autoplay (standard on iOS/Android): show sleek 1-tap welcome veil
+        if (welcomeVeil) welcomeVeil.classList.add('is-needed');
+        updateSoundUI(false, 'Toca para música', '🎶');
+      });
+    }
+  }
+
+  function fadeOutCumpleAndApplaud() {
+    clearInterval(fadeTimer);
+    if (audioCumple && !audioCumple.paused) {
+      fadeTimer = setInterval(() => {
+        if (audioCumple.volume > 0.1) {
+          audioCumple.volume = Math.max(0, audioCumple.volume - 0.14);
+        } else {
+          clearInterval(fadeTimer);
+          audioCumple.pause();
+          audioCumple.volume = 0.78;
+        }
+      }, 45);
+    }
+    if (audioAplausos && !userMuted) {
+      audioAplausos.currentTime = 0;
+      const pa = audioAplausos.play();
+      if (pa && typeof pa.then === 'function') {
+        pa.then(() => {
+          audioUnlocked = true;
+          updateSoundUI(true, '¡Bravooo! 👏', '🎉');
+        }).catch(() => {});
+      }
+      audioAplausos.onended = () => {
+        if (candlesBlown && !userMuted) {
+          updateSoundUI(false, 'Deseo pedido ✨', '🎂');
+        }
+      };
+    }
+  }
+
+  // Try autoplay on load + unlock automatically on very first tap/touch anywhere
+  startCumpleSong();
+
+  function unlockOnFirstGesture(e) {
+    if (audioUnlocked) return;
+    // Don't double-trigger if tapping the sound toggle or cake directly
+    if (e.target && (e.target.closest('#sound-toggle-btn') || e.target.closest('#cake-btn') || e.target.closest('#cake-hint-btn'))) {
+      return;
+    }
+    startCumpleSong();
+  }
+
+  if (welcomeVeil) {
+    welcomeVeil.addEventListener('click', () => {
+      audioUnlocked = true;
+      userMuted = false;
+      dismissWelcomeVeil();
+      // Prime applause element silently for instant playback later on mobile
+      if (audioAplausos) {
+        audioAplausos.load();
+      }
+      startCumpleSong();
+    });
+  }
+
+  ['click', 'touchend', 'keydown'].forEach((evt) => {
+    document.addEventListener(evt, unlockOnFirstGesture, { passive: true });
+  });
+
+  if (soundToggleBtn) {
+    soundToggleBtn.addEventListener('click', () => {
+      audioUnlocked = true;
+      if (!audioCumple.paused || !audioAplausos.paused) {
+        userMuted = true;
+        clearInterval(fadeTimer);
+        audioCumple.pause();
+        audioAplausos.pause();
+        updateSoundUI(false, 'En silencio', '🔇');
+      } else {
+        userMuted = false;
+        if (candlesBlown) {
+          // Replay celebration or restart song if she taps unmute after blowing candles
+          candlesBlown = false;
+          cakeBtn.classList.remove('is-blown');
+          cakeHintBtn.textContent = '🎂 Toca el pastel para soplar las velitas';
+        }
+        startCumpleSong();
+      }
+    });
+  }
 
   function toggleCandles() {
     candlesBlown = !candlesBlown;
+    audioUnlocked = true;
     const rect = cakeBtn.getBoundingClientRect();
     const cx = rect.left + rect.width / 2;
     const cy = rect.top + rect.height * 0.25;
@@ -140,7 +271,8 @@
     if (candlesBlown) {
       cakeBtn.classList.add('is-blown');
       cakeHintBtn.textContent = '✨ ¡Deseo de los 19 pedido! (Toca para encender otra vez)';
-      launchGoldBurst(cx, cy, 65);
+      launchGoldBurst(cx, cy, 75);
+      fadeOutCumpleAndApplaud();
       if (bonusWish) {
         bonusWish.classList.add('highlight-pop');
         setTimeout(() => bonusWish.classList.remove('highlight-pop'), 2400);
@@ -148,6 +280,11 @@
     } else {
       cakeBtn.classList.remove('is-blown');
       cakeHintBtn.textContent = '🎂 Toca el pastel para soplar las velitas';
+      if (audioAplausos) {
+        audioAplausos.pause();
+        audioAplausos.currentTime = 0;
+      }
+      startCumpleSong();
       launchGoldBurst(cx, cy, 22);
     }
   }

@@ -55,6 +55,121 @@ body {
   z-index: 1;
 }
 
+/* Welcome veil shown only when browser blocks autoplay until first tap */
+.welcome-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: radial-gradient(circle at 50% 42%, rgba(231, 194, 103, 0.14), rgba(4, 4, 5, 0.97) 62%);
+  backdrop-filter: blur(14px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  opacity: 1;
+  transition: opacity 0.55s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.welcome-veil.is-needed {
+  display: flex;
+}
+
+.welcome-veil.is-hiding {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.welcome-veil-inner {
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.welcome-veil-star {
+  width: 52px;
+  height: 52px;
+  filter: drop-shadow(0 0 18px rgba(246, 223, 158, 0.65));
+  animation: starFloat 3.4s ease-in-out infinite;
+}
+
+.welcome-veil-eyebrow {
+  font-size: 0.82rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-200);
+}
+
+.welcome-veil-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.65rem, 6vw, 2.25rem);
+  line-height: 1.25;
+}
+
+.welcome-veil-cta {
+  margin-top: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.55rem;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 223, 158, 0.65);
+  background: rgba(231, 194, 103, 0.14);
+  color: var(--gold-100);
+  font-size: 0.92rem;
+  font-weight: 600;
+  animation: soundPulse 2s ease-in-out infinite;
+}
+
+/* Floating sound toggle pill */
+.sound-toggle-btn {
+  position: fixed;
+  top: max(1rem, env(safe-area-inset-top, 0.85rem));
+  right: 1rem;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(14, 14, 18, 0.82);
+  border: 1px solid rgba(231, 194, 103, 0.45);
+  color: var(--gold-200);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sound-toggle-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold-200);
+  background: rgba(231, 194, 103, 0.16);
+}
+
+.sound-toggle-btn.is-playing {
+  border-color: rgba(246, 223, 158, 0.7);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 18px rgba(231, 194, 103, 0.22);
+}
+
+.sound-toggle-btn.needs-unlock {
+  animation: soundPulse 2s ease-in-out infinite;
+}
+
+@keyframes soundPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(231, 194, 103, 0.42); }
+  50% { box-shadow: 0 0 0 10px rgba(231, 194, 103, 0); }
+}
+
 main {
   position: relative;
   z-index: 2;
