@@ -1,0 +1,9 @@
+# Raw camera originals kept locally (optimized web copies are in assets/photos/)
+IMG-*.jpg
+IMG-*.jpeg
+IMG_*.jpg
+RedmiNote*.jpg
+qr-*.png
+tarjeta-qr-*.png
+.DS_Store
+Thumbs.db

@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#040405" />
+  <meta property="og:title" content="¡Felices 19, Ichabela! ✨🎂" />
+  <meta property="og:description" content="Una sorpresa especial de cumpleaños hecha con muchísimo cariño para ti ✨" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/photos/foto11_postres_sonrisa.jpg" />
+  <title>¡Felices 19, Ichabela! ✨🎂</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Reusable SVG definitions (3D Beveled Golden Star & Gradients) -->
+  <svg width="0" height="0" style="position:absolute; width:0; height:0; overflow:hidden;" aria-hidden="true">
+    <defs>
+      <linearGradient id="goldTextGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#FFF7DC" />
+        <stop offset="38%" stop-color="#F5DC93" />
+        <stop offset="75%" stop-color="#D7A740" />
+        <stop offset="100%" stop-color="#F2D484" />
+      </linearGradient>
+      <linearGradient id="starLight" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FFF8E1" />
+        <stop offset="50%" stop-color="#F4D375" />
+        <stop offset="100%" stop-color="#C5922B" />
+      </linearGradient>
+      <linearGradient id="starShade" x1="100%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#DDA93E" />
+        <stop offset="100%" stop-color="#9A6D17" />
+      </linearGradient>
+      <symbol id="gold-star" viewBox="0 0 100 100">
+        <!-- 3D faceted 5-point golden star matching reference video -->
+        <polygon points="50,4 62,36 96,38 69,59 78,93 50,74 22,93 31,59 4,38 38,36" fill="url(#starLight)" />
+        <polygon points="50,4 50,52 62,36" fill="#FFF9E6" opacity="0.85" />
+        <polygon points="96,38 50,52 69,59" fill="url(#starShade)" opacity="0.75" />
+        <polygon points="78,93 50,52 50,74" fill="url(#starShade)" opacity="0.85" />
+        <polygon points="22,93 50,52 31,59" fill="#B98521" opacity="0.65" />
+        <polygon points="4,38 50,52 38,36" fill="#FCE59E" opacity="0.7" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Subtle Floating Gold Sparkles Canvas -->
+  <canvas id="sparkle-canvas" aria-hidden="true"></canvas>
+
+  <main>
+    <!-- =====================================================
+         SCENE 1: GOLDEN INTRO ("Happy BIRTHDAY" + Ichabela 19)
+         ===================================================== -->
+    <section class="hero-section" id="inicio">
+      <div class="hero-lockup">
+        <svg class="hero-star hero-star--left-top"><use href="#gold-star"></use></svg>
+        <svg class="hero-star hero-star--right-top"><use href="#gold-star"></use></svg>
+        <svg class="hero-star hero-star--left-bottom"><use href="#gold-star"></use></svg>
+        <svg class="hero-star hero-star--right-bottom"><use href="#gold-star"></use></svg>
+
+        <div class="hero-happy-wrap">
+          <h1 class="hero-happy gold-gradient-text">Happy</h1>
+        </div>
+
+        <!-- Arched Editorial Serif "BIRTHDAY" just like 00:01 of video -->
+        <svg class="hero-arch-svg" viewBox="0 0 700 205" role="img" aria-label="Birthday">
+          <defs>
+            <path id="birthday-arc" d="M 55,178 Q 350,82 645,178" />
+          </defs>
+          <text
+            fill="url(#goldTextGrad)"
+            font-family="'Playfair Display', Georgia, serif"
+            font-weight="800"
+            font-size="102"
+            letter-spacing="5"
+            text-anchor="middle"
+          >
+            <textPath href="#birthday-arc" startOffset="50%">
+              <tspan class="arch-letter" style="animation-delay:0.45s">B</tspan><tspan class="arch-letter" style="animation-delay:0.55s">I</tspan><tspan class="arch-letter" style="animation-delay:0.65s">R</tspan><tspan class="arch-letter" style="animation-delay:0.75s">T</tspan><tspan class="arch-letter" style="animation-delay:0.85s">H</tspan><tspan class="arch-letter" style="animation-delay:0.95s">D</tspan><tspan class="arch-letter" style="animation-delay:1.05s">A</tspan><tspan class="arch-letter" style="animation-delay:1.15s">Y</tspan>
+            </textPath>
+          </text>
+        </svg>
+
+        <div class="hero-subtitle-pill">
+          <span>✨</span>
+          <span>Felices 19, Ichabela</span>
+          <span>✨</span>
+        </div>
+      </div>
+
+      <a href="#pastel" class="scroll-cue">
+        <span>Desliza para tu sorpresa</span>
+        <span class="scroll-cue-arrow">↓</span>
+      </a>
+    </section>
+
+    <!-- =====================================================
+         SCENE 2: BIRTHDAY CAKE + CHINITOS LINDOS WISH BUBBLES
+         ===================================================== -->
+    <section class="cake-section reveal" id="pastel">
+      <p class="section-eyebrow">Un comité VIP vino a felicitarte</p>
+      <h2 class="section-heading">Pide tu deseo de los <span class="gold-gradient-text">19</span>, Isabella</h2>
+      <p class="section-subnote">Alguien les avisó que hoy está de cumple la amiga más alegre y leal de todas ✨</p>
+
+      <div class="cake-stage">
+        <!-- Top-Left: Jungkook -->
+        <article class="wish-bubble wish-tl">
+          <div class="wish-avatar-wrap">
+            <img src="assets/idols/jungkook_cand1.jpg" alt="Jungkook" class="wish-avatar" />
+            <span class="wish-online-dot"></span>
+          </div>
+          <div class="wish-content">
+            <div class="wish-name">Jungkook <span class="wish-verified">✔</span></div>
+            <p class="wish-text">
+              Happy birthday, Ichabela!! 🥳💖 Me contaron que hoy cumple 19 la chica más alegre de toda la uni. ¡Que tengas un año dorado lleno de risas y cosas bonitas! ✨
+            </p>
+          </div>
+        </article>
+
+        <!-- Center: Vintage Hand-Drawn Piped Birthday Cake SVG (Interactive!) -->
+        <div class="cake-centerpiece">
+          <button class="cake-button" id="cake-btn" type="button" aria-label="Soplar las velitas del pastel">
+            <svg class="cake-svg" viewBox="0 0 320 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Soft golden aura behind cake -->
+              <ellipse class="candle-glow" cx="160" cy="64" rx="76" ry="34" fill="#F6DF9E" opacity="0.22" />
+
+              <!-- 5 Candles on top tier -->
+              <!-- Candle 1 -->
+              <g>
+                <rect x="108" y="64" width="9" height="36" rx="4" fill="#FFFDF7" stroke="#1E1A15" stroke-width="2.3"/>
+                <path d="M109 74 L116 79 M109 86 L116 91" stroke="#E7C267" stroke-width="2" stroke-linecap="round"/>
+                <line x1="112.5" y1="58" x2="112.5" y2="64" stroke="#222" stroke-width="2"/>
+                <path class="candle-flame" d="M112.5 38 C118 46, 118 55, 112.5 58 C107 55, 107 46, 112.5 38Z" fill="#FFD56B" stroke="#F59E0B" stroke-width="1.2"/>
+                <path class="candle-smoke" d="M112.5 54 Q107 42 114 32 T111 14" stroke="#D6D3CD" stroke-width="2" stroke-linecap="round"/>
+              </g>
+              <!-- Candle 2 -->
+              <g>
+                <rect x="131" y="58" width="9" height="40" rx="4" fill="#FFFDF7" stroke="#1E1A15" stroke-width="2.3"/>
+                <path d="M132 68 L139 73 M132 80 L139 85" stroke="#E7C267" stroke-width="2" stroke-linecap="round"/>
+                <line x1="135.5" y1="52" x2="135.5" y2="58" stroke="#222" stroke-width="2"/>
+                <path class="candle-flame" d="M135.5 31 C141 39, 141 49, 135.5 52 C130 49, 130 39, 135.5 31Z" fill="#FFD56B" stroke="#F59E0B" stroke-width="1.2"/>
+                <path class="candle-smoke" d="M135.5 48 Q141 36 134 25 T138 10" stroke="#D6D3CD" stroke-width="2" stroke-linecap="round"/>
+              </g>
+              <!-- Candle 3 (Center) -->
+              <g>
+                <rect x="155" y="55" width="10" height="42" rx="4" fill="#FFFDF7" stroke="#1E1A15" stroke-width="2.3"/>
+                <path d="M156 66 L164 71 M156 78 L164 83" stroke="#E7C267" stroke-width="2" stroke-linecap="round"/>
+                <line x1="160" y1="49" x2="160" y2="55" stroke="#222" stroke-width="2"/>
+                <path class="candle-flame" d="M160 27 C166 36, 166 46, 160 49 C154 46, 154 36, 160 27Z" fill="#FFE082" stroke="#F59E0B" stroke-width="1.2"/>
+                <path class="candle-smoke" d="M160 45 Q154 33 162 22 T158 6" stroke="#D6D3CD" stroke-width="2" stroke-linecap="round"/>
+              </g>
+              <!-- Candle 4 -->
+              <g>
+                <rect x="179" y="58" width="9" height="40" rx="4" fill="#FFFDF7" stroke="#1E1A15" stroke-width="2.3"/>
+                <path d="M180 68 L187 73 M180 80 L187 85" stroke="#E7C267" stroke-width="2" stroke-linecap="round"/>
+                <line x1="183.5" y1="52" x2="183.5" y2="58" stroke="#222" stroke-width="2"/>
+                <path class="candle-flame" d="M183.5 31 C189 39, 189 49, 183.5 52 C178 49, 178 39, 183.5 31Z" fill="#FFD56B" stroke="#F59E0B" stroke-width="1.2"/>
+                <path class="candle-smoke" d="M183.5 48 Q189 36 182 25 T186 10" stroke="#D6D3CD" stroke-width="2" stroke-linecap="round"/>
+              </g>
+              <!-- Candle 5 -->
+              <g>
+                <rect x="202" y="64" width="9" height="36" rx="4" fill="#FFFDF7" stroke="#1E1A15" stroke-width="2.3"/>
+                <path d="M203 74 L210 79 M203 86 L210 91" stroke="#E7C267" stroke-width="2" stroke-linecap="round"/>
+                <line x1="206.5" y1="58" x2="206.5" y2="64" stroke="#222" stroke-width="2"/>
+                <path class="candle-flame" d="M206.5 38 C212 46, 212 55, 206.5 58 C201 55, 201 46, 206.5 38Z" fill="#FFD56B" stroke="#F59E0B" stroke-width="1.2"/>
+                <path class="candle-smoke" d="M206.5 54 Q201 42 208 32 T205 14" stroke="#D6D3CD" stroke-width="2" stroke-linecap="round"/>
+              </g>
+
+              <!-- Cake Stand / Scalloped Plate Base -->
+              <ellipse cx="160" cy="264" rx="134" ry="22" fill="#FDF9EE" stroke="#1B1814" stroke-width="3.2"/>
+              <ellipse cx="160" cy="260" rx="122" ry="17" fill="#FAF2DE" stroke="#1B1814" stroke-width="2.2"/>
+
+              <!-- Bottom Wide Tier -->
+              <path d="M48 176 L48 248 C48 263 272 263 272 248 L272 176 Z" fill="#FFFDF8" stroke="#1B1814" stroke-width="3.2" stroke-linejoin="round"/>
+              <ellipse cx="160" cy="176" rx="112" ry="20" fill="#FCF6E6" stroke="#1B1814" stroke-width="3.2"/>
+
+              <!-- Bottom Tier Piped Ruffles & Swags (Lambeth Vintage Cake style like video!) -->
+              <path d="M48 202 Q67 222 86 202 Q105 222 124 202 Q142 222 160 202 Q178 222 196 202 Q215 222 234 202 Q253 222 272 202" fill="none" stroke="#1B1814" stroke-width="2.8" stroke-linecap="round"/>
+              <path d="M48 208 Q67 228 86 208 Q105 228 124 208 Q142 228 160 208 Q178 228 196 208 Q215 228 234 208 Q253 228 272 208" fill="none" stroke="#E2BC66" stroke-width="2" stroke-linecap="round"/>
+              <!-- Bottom shell piping -->
+              <path d="M46 247 C54 236 64 236 70 249 C78 238 88 238 95 251 C103 240 114 240 122 253 C131 242 143 242 151 254 C160 242 171 242 179 254 C188 242 199 242 207 253 C216 240 227 240 234 251 C242 238 252 238 259 249 C265 236 272 237 275 247" fill="#FCF5E3" stroke="#1B1814" stroke-width="2.8" stroke-linecap="round"/>
+
+              <!-- Top Tier -->
+              <path d="M84 102 L84 170 C84 183 236 183 236 170 L236 102 Z" fill="#FFFDF8" stroke="#1B1814" stroke-width="3.2" stroke-linejoin="round"/>
+              <ellipse cx="160" cy="102" rx="76" ry="15" fill="#FCF6E6" stroke="#1B1814" stroke-width="3.2"/>
+
+              <!-- Top Tier Piped Swags & Little "19" Golden Emblem -->
+              <path d="M84 122 Q103 138 122 122 Q141 138 160 122 Q179 138 198 122 Q217 138 236 122" fill="none" stroke="#1B1814" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M82 169 C90 159 101 159 108 171 C117 161 128 161 136 173 C145 162 155 162 163 173 C172 162 183 162 191 173 C199 161 210 161 218 171 C225 159 233 160 238 169" fill="#FCF5E3" stroke="#1B1814" stroke-width="2.6" stroke-linecap="round"/>
+              <!-- Top rim puff balls -->
+              <path d="M84 102 C91 93 102 93 109 103 C117 94 128 94 135 104 C143 95 154 95 161 104 C169 95 180 95 187 104 C195 94 206 94 213 103 C220 93 230 93 236 102" fill="none" stroke="#1B1814" stroke-width="2.5" stroke-linecap="round"/>
+
+              <!-- Cute "19" Piped on Front of Bottom Tier -->
+              <text x="160" y="238" text-anchor="middle" font-family="'Playfair Display', serif" font-weight="700" font-size="22" fill="#C9962C">19</text>
+            </svg>
+          </button>
+          <button class="cake-hint" id="cake-hint-btn" type="button">
+            🎂 Toca el pastel para soplar las velitas
+          </button>
+        </div>
+
+        <!-- Top-Right: Cha Eun-woo -->
+        <article class="wish-bubble wish-bubble--reverse wish-tr">
+          <div class="wish-avatar-wrap">
+            <img src="assets/idols/chaeunwoo.png" alt="Cha Eun-woo" class="wish-avatar wish-avatar--rounded" />
+            <span class="wish-online-dot"></span>
+          </div>
+          <div class="wish-content">
+            <div class="wish-name">Cha Eun-woo <span class="wish-verified">✔</span></div>
+            <p class="wish-text">
+              ¡Feliz cumple, Isabella! 🌟💐 Nunca dejes que un día pesado en la uni apague esa sonrisa tan linda. Eres muchísimo más fuerte y capaz de lo que imaginas.
+            </p>
+          </div>
+        </article>
+
+        <!-- Bottom-Left: Song Kang -->
+        <article class="wish-bubble wish-bubble--reverse wish-bl">
+          <div class="wish-avatar-wrap">
+            <img src="assets/idols/songkang.jpg" alt="Song Kang" class="wish-avatar wish-avatar--rounded" />
+            <span class="wish-online-dot"></span>
+          </div>
+          <div class="wish-content">
+            <div class="wish-name">Song Kang <span class="wish-verified">✔</span></div>
+            <p class="wish-text">
+              ¡Felices 19, Ichabela! 🎉🍰 Hoy queda 100% prohibido estresarse por parciales o entregas. Celebra en grande, come mucho pastel y sigue brillando así ✨
+            </p>
+          </div>
+        </article>
+
+        <!-- Bottom-Right: Byeon Woo-seok -->
+        <article class="wish-bubble wish-br">
+          <div class="wish-avatar-wrap">
+            <img src="assets/idols/byeonwooseok.jpg" alt="Byeon Woo-seok" class="wish-avatar" />
+            <span class="wish-online-dot"></span>
+          </div>
+          <div class="wish-content">
+            <div class="wish-name">Byeon Woo-seok <span class="wish-verified">✔</span></div>
+            <p class="wish-text">
+              ¡Feliz día, cumpleañera! 🥳💫 Una amiga tan fiel, divertida y leal como tú vale oro puro. ¡Que estos 19 te traigan puras alegrías y metas cumplidas!
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Bonus 5th Idol Message: Hwang In-youp -->
+      <div class="wish-bonus-wrap">
+        <article class="wish-bubble wish-bonus" id="bonus-wish">
+          <div class="wish-avatar-wrap">
+            <img src="assets/idols/hwanginyoup.png" alt="Hwang In-youp" class="wish-avatar" />
+            <span class="wish-online-dot"></span>
+          </div>
+          <div class="wish-content">
+            <div class="wish-name">Hwang In-youp <span class="wish-verified">✔</span></div>
+            <p class="wish-text">
+              ¡Oye, Ichabela! 🔥🎂 Bienvenida a los 19. Recuerda siempre: aunque te tropieces mil veces en el camino, tú naciste para lograr cosas gigantes. ¡No te rindas nunca!
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SCENE 3: MOMENTS GALLERY (00:05-00:07 OF REFERENCE VIDEO)
+         ===================================================== -->
+    <section class="moments-section reveal" id="momentos">
+      <p class="section-eyebrow">19 años contagiando buena vibra</p>
+      <h2 class="section-heading">Momentos con una <span class="gold-gradient-text">amiga de oro</span></h2>
+      <p class="moments-header-caption">Toca cualquier foto para verla en grande ✨</p>
+
+      <div class="moments-editorial">
+        <!-- Left Side Friendship Notes -->
+        <div class="moments-side-notes">
+          <p class="side-quote">
+            No importa qué tan pesado se ponga el semestre, <strong>tu alegría siempre salva el día</strong> y nos saca una carcajada.
+          </p>
+          <p class="side-quote">
+            Eres esa <strong>amiga súper fiel e incondicional</strong> con la que da gusto compartir cada locura y cada meta.
+          </p>
+        </div>
+
+        <!-- 3x2 Main Aesthetic Grid (6 standout photos) -->
+        <div class="moments-grid">
+          <figure class="moment-card" data-caption="Esa sonrisa gigante que ilumina cualquier viaje y cualquier día 🤙💖">
+            <img src="assets/photos/foto04_carro_sonrisa.jpg" alt="Ichabela sonriendo en el carro" style="object-position: 50% 50%;" loading="lazy" />
+            <figcaption class="moment-overlay">Pura alegría siempre 🤙✨</figcaption>
+          </figure>
+
+          <figure class="moment-card" data-caption="Entre clases, cuentos y muecas con el mejor combo de la uni 😜✌️">
+            <img src="assets/photos/foto02_amigos_uni.jpg" alt="Ichabela y amigos en la universidad" style="object-position: 50% 35%;" loading="lazy" />
+            <figcaption class="moment-overlay">Risas entre clases ✌️</figcaption>
+          </figure>
+
+          <figure class="moment-card" data-caption="Tu corazón enorme y tu risa genuina consintiendo al perrito de la uni 🐶💛">
+            <img src="assets/photos/foto09_perrito_uni.jpg" alt="Ichabela acariciando un perrito en la uni" style="object-position: 50% 20%;" loading="lazy" />
+            <figcaption class="moment-overlay">Alma noble y alegre 🐶</figcaption>
+          </figure>
+
+          <figure class="moment-card" data-caption="Dándolo todo en las exposiciones y proyectos de la uni, siempre con actitud 🤙✨">
+            <img src="assets/photos/foto05_expo_maqueta.jpg" alt="Exposición de maqueta en la uni" style="object-position: 63% 35%;" loading="lazy" />
+            <figcaption class="moment-overlay">Rompiéndola en la expo 🌟</figcaption>
+          </figure>
+
+          <figure class="moment-card" data-caption="Auténtica, espontánea y ocurrente en pleno salón de clases 😄📚">
+            <img src="assets/photos/foto07_pupitre_lengua.jpg" alt="Ichabela en el pupitre del salón" style="object-position: 45% 26%;" loading="lazy" />
+            <figcaption class="moment-overlay">100% esencia Ichabela 😜</figcaption>
+          </figure>
+
+          <figure class="moment-card" data-caption="En los pasillos recargando energías entre materia y materia, siempre firme 🤝✨">
+            <img src="assets/photos/foto06_sentados_uni.jpg" alt="Descansando en el pasillo de la uni" style="object-position: 50% 45%;" loading="lazy" />
+            <figcaption class="moment-overlay">Amistad a prueba de parciales 🤝</figcaption>
+          </figure>
+        </div>
+
+        <!-- Right Side Friendship Note -->
+        <div class="moments-side-notes moments-side-notes--right">
+          <p class="side-quote">
+            Cada desvelo, cada clase y cada caída en la uni <strong>valen la pena porque te están llevando lejísimos</strong>. ¡Prohibido rendirse!
+          </p>
+        </div>
+      </div>
+
+      <!-- Remaining 5 Photos in Polaroid Strip so ALL 11 Photos shine! -->
+      <div class="extra-memories-wrap reveal">
+        <p class="extra-memories-label">✨ Más postales de nuestra amistad ✨</p>
+        <div class="polaroid-row">
+          <figure class="mini-polaroid" data-caption="Fajadísima estudiando junto a la ventana: la prueba de que sí le pones todo el empeño 💪📖">
+            <div class="mini-polaroid-img-wrap">
+              <img src="assets/photos/foto03_estudiando.jpg" alt="Ichabela estudiando concentrada" style="object-position: 35% 74%;" loading="lazy" />
+            </div>
+            <figcaption class="mini-polaroid-caption">Modo estudio full 📖</figcaption>
+          </figure>
+
+          <figure class="mini-polaroid" data-caption="Nunca puede faltar una selfie con mueca en los pasillos 😂✨">
+            <div class="mini-polaroid-img-wrap">
+              <img src="assets/photos/foto01_pasillo_mueca.jpg" alt="Selfie divertida en el pasillo" style="object-position: 48% 58%;" loading="lazy" />
+            </div>
+            <figcaption class="mini-polaroid-caption">Cero seriedad 😂</figcaption>
+          </figure>
+
+          <figure class="mini-polaroid" data-caption="Respirando hondo en el campus: calma, que tú puedes con todo y más 🌿✨">
+            <div class="mini-polaroid-img-wrap">
+              <img src="assets/photos/foto10_pasillo_zen.jpg" alt="Ichabela modo zen en la uni" style="object-position: 50% 30%;" loading="lazy" />
+            </div>
+            <figcaption class="mini-polaroid-caption">Modo zen en la uni 🌿</figcaption>
+          </figure>
+
+          <figure class="mini-polaroid" data-caption="Porque un buen postrecito y esa sonrisa lo arreglan absolutamente todo 🍫🎂">
+            <div class="mini-polaroid-img-wrap">
+              <img src="assets/photos/foto11_postres_sonrisa.jpg" alt="Ichabela con postres de chocolate" style="object-position: 52% 14%;" loading="lazy" />
+            </div>
+            <figcaption class="mini-polaroid-caption">Dulzura nivel mil 🍫</figcaption>
+          </figure>
+
+          <figure class="mini-polaroid" data-caption="Compartiendo buenos ratos en cualquier lugar, gracias por estar siempre 💛✨">
+            <div class="mini-polaroid-img-wrap">
+              <img src="assets/photos/foto08_noche_casa.jpg" alt="Ichabela compartiendo de noche" style="object-position: 32% 32%;" loading="lazy" />
+            </div>
+            <figcaption class="mini-polaroid-caption">Siempre leal 🌟</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SCENE 4: GIANT GOLDEN "19" CENTERPIECE (00:08-00:09)
+         ===================================================== -->
+    <section class="age-section reveal" id="diecinueve">
+      <div class="age-stage">
+        <div class="age-digits" aria-hidden="true">
+          <span class="age-digit">1</span>
+          <span class="age-digit">9</span>
+        </div>
+
+        <svg class="age-star age-star--1"><use href="#gold-star"></use></svg>
+        <svg class="age-star age-star--2"><use href="#gold-star"></use></svg>
+        <svg class="age-star age-star--3"><use href="#gold-star"></use></svg>
+        <svg class="age-star age-star--4"><use href="#gold-star"></use></svg>
+
+        <div class="age-portrait-frame">
+          <img src="assets/photos/foto11_postres_sonrisa.jpg" alt="Isabella cumpliendo 19 años" />
+        </div>
+      </div>
+      <p class="age-caption">Capítulo 19: Que nada ni nadie apague tu brillo, Ichabela ✨</p>
+    </section>
+
+    <!-- =====================================================
+         SCENE 5: ENVELOPE & FINAL MOTIVATIONAL CARD (00:10-00:15)
+         ===================================================== -->
+    <section class="letter-section reveal" id="carta">
+      <p class="section-eyebrow">Para cerrar con broche de oro</p>
+      <h2 class="section-heading" style="margin-bottom: 2rem;">Unas palabras de corazón para ti 💌</h2>
+
+      <!-- Step A: Closed Kraft Envelope with Golden Wax Seal -->
+      <div class="envelope-intro" id="envelope-intro">
+        <button class="sealed-envelope-btn" id="open-envelope-btn" type="button" aria-label="Abrir tu carta de cumpleaños">
+          <div class="sealed-envelope-card">
+            <div class="wax-seal">⭐</div>
+            <div class="envelope-to-label">Para: Ichabela ✨</div>
+          </div>
+        </button>
+        <p class="open-envelope-prompt">✨ Toca el sobre para abrir tu carta ✨</p>
+      </div>
+
+      <!-- Step B: Unfolded Bouquet + Cream Card + B&W Polaroid Strip (00:11-00:15) -->
+      <div class="card-spread" id="card-spread">
+        <div class="spread-stage">
+          <!-- Left: Kraft-Wrapped Pink Flower Bouquet Illustration -->
+          <div class="bouquet-wrap" aria-hidden="true">
+            <svg class="bouquet-svg" viewBox="0 0 260 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Back Kraft Paper Cone -->
+              <path d="M58 118 L135 322 L222 135 L164 82 Z" fill="#B99362" stroke="#8C683C" stroke-width="2"/>
+              <path d="M36 142 L135 322 L112 108 Z" fill="#CFA977" stroke="#9B7748" stroke-width="1.8"/>
+              <!-- Inner tissue paper -->
+              <path d="M54 128 L96 86 L146 94 L196 88 L212 140 L135 235 Z" fill="#FFF9F2" opacity="0.92"/>
+
+              <!-- Lush Green Leaves & Stems -->
+              <path d="M98 158 C72 126 68 92 86 68 C102 92 110 124 98 158Z" fill="#3F6A49"/>
+              <path d="M168 160 C196 130 202 96 186 70 C168 94 158 126 168 160Z" fill="#355B3E"/>
+              <path d="M132 145 C120 104 132 64 152 48 C162 76 152 114 132 145Z" fill="#4B7B56"/>
+              <path d="M76 168 C50 150 42 122 52 100 C72 114 84 142 76 168Z" fill="#4B7B56"/>
+
+              <!-- Blush & Pink Lilies / Roses Cluster -->
+              <!-- Flower 1 (Top Center Lily) -->
+              <g transform="translate(132, 82)">
+                <ellipse cx="0" cy="-22" rx="13" ry="26" fill="#F9A8C4"/>
+                <ellipse cx="20" cy="-8" rx="13" ry="25" transform="rotate(58 20 -8)" fill="#F48FB1"/>
+                <ellipse cx="-20" cy="-8" rx="13" ry="25" transform="rotate(-58 -20 -8)" fill="#FBC4D8"/>
+                <ellipse cx="14" cy="15" rx="12" ry="23" transform="rotate(125 14 15)" fill="#F79EC0"/>
+                <ellipse cx="-14" cy="15" rx="12" ry="23" transform="rotate(-125 -14 15)" fill="#F48FB1"/>
+                <circle cx="0" cy="0" r="7" fill="#FDE047"/>
+              </g>
+              <!-- Flower 2 (Left Rose/Peony) -->
+              <g transform="translate(88, 118)">
+                <circle cx="0" cy="0" r="26" fill="#F27BA5"/>
+                <circle cx="-4" cy="-3" r="19" fill="#F9A8C9"/>
+                <circle cx="3" cy="-2" r="12" fill="#FDE2EC"/>
+                <path d="M-10 -2 C-4 -10 8 -8 8 2 C8 10 -6 10 -8 2" stroke="#E05788" stroke-width="2.2" stroke-linecap="round"/>
+              </g>
+              <!-- Flower 3 (Right Rose/Peony) -->
+              <g transform="translate(174, 116)">
+                <circle cx="0" cy="0" r="25" fill="#EC6B98"/>
+                <circle cx="3" cy="-3" r="18" fill="#F8A1C2"/>
+                <circle cx="-2" cy="-1" r="11" fill="#FCE4EE"/>
+                <path d="M-8 -2 C-2 -9 7 -7 7 2 C7 9 -5 9 -7 2" stroke="#D94E7F" stroke-width="2.2" stroke-linecap="round"/>
+              </g>
+              <!-- Flower 4 (Lower Center Bloom) -->
+              <g transform="translate(132, 142)">
+                <circle cx="0" cy="0" r="24" fill="#F695B8"/>
+                <circle cx="0" cy="-2" r="16" fill="#FBCAD9"/>
+                <circle cx="0" cy="-2" r="7" fill="#FFE8A3"/>
+              </g>
+              <!-- Baby's breath white/gold dots -->
+              <circle cx="106" cy="64" r="4" fill="#FFFDF7"/>
+              <circle cx="114" cy="56" r="3" fill="#FDE68A"/>
+              <circle cx="164" cy="64" r="4" fill="#FFFDF7"/>
+              <circle cx="196" cy="92" r="3.5" fill="#FFFDF7"/>
+              <circle cx="62" cy="108" r="3.5" fill="#FFFDF7"/>
+              <circle cx="154" cy="162" r="3.5" fill="#FDE68A"/>
+
+              <!-- Front Kraft Paper Wrap Fold -->
+              <path d="M52 152 L135 324 L216 158 L168 196 L102 192 Z" fill="#DABB8E" stroke="#A37E4F" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M102 192 L135 324 L168 196 Z" fill="#C9A574"/>
+              <!-- Bottom Stems / Kraft Tip -->
+              <path d="M124 308 L135 334 L152 312 Z" fill="#AE8959"/>
+
+              <!-- Satin Blush/Burgundy Ribbon Bow on Bouquet -->
+              <path d="M108 242 Q135 252 162 242" stroke="#8C2F4B" stroke-width="8" stroke-linecap="round"/>
+              <ellipse cx="121" cy="242" rx="16" ry="9" transform="rotate(-18 121 242)" fill="#A93B5C"/>
+              <ellipse cx="149" cy="242" rx="16" ry="9" transform="rotate(18 149 242)" fill="#A93B5C"/>
+              <path d="M129 246 L116 278 M141 246 L154 278" stroke="#8C2F4B" stroke-width="5.5" stroke-linecap="round"/>
+              <circle cx="135" cy="243" r="6" fill="#74223B"/>
+            </svg>
+          </div>
+
+          <!-- Center: Cream Stationery Card with Ribbon Bow & Typewriter Friendship Letter -->
+          <article class="stationery-card">
+            <div>
+              <!-- Delicate Bow at Top Center (matching 00:12 of video!) -->
+              <svg class="card-bow" viewBox="0 0 80 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M38 20 C24 6, 8 10, 12 22 C16 31, 30 26, 40 21 Z" stroke="#7BA0B8" stroke-width="2.6" fill="rgba(123,160,184,0.16)"/>
+                <path d="M42 20 C56 6, 72 10, 68 22 C64 31, 50 26, 40 21 Z" stroke="#7BA0B8" stroke-width="2.6" fill="rgba(123,160,184,0.16)"/>
+                <path d="M38 22 Q29 35 20 43 M42 22 Q51 35 60 43" stroke="#7BA0B8" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="40" cy="21" r="3.5" fill="#6389A2"/>
+              </svg>
+
+              <div class="letter-body"><span id="typewriter-text"></span><span class="typewriter-cursor" id="typewriter-cursor"></span></div>
+            </div>
+          </article>
+
+          <!-- Right: Kraft Envelope + 3-Frame B&W Photo Booth Strip + Quote Sticker -->
+          <div class="polaroid-envelope-cluster">
+            <div class="open-kraft-backing" aria-hidden="true"></div>
+            <div class="sticker-tag">
+              PROHIBIDO RENDIRSE • GOLDEN 19 ✨
+            </div>
+            <div class="photobooth-strip">
+              <div class="strip-frame">
+                <img src="assets/photos/foto04_carro_sonrisa.jpg" alt="Ichabela sonriendo" style="object-position: 55% 48%;" />
+              </div>
+              <div class="strip-frame">
+                <img src="assets/photos/foto02_amigos_uni.jpg" alt="Amigos en la uni" style="object-position: 50% 38%;" />
+              </div>
+              <div class="strip-frame">
+                <img src="assets/photos/foto01_pasillo_mueca.jpg" alt="Risas en el pasillo" style="object-position: 50% 56%;" />
+              </div>
+              <div class="strip-footer">Ichabela • 19 ✨</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="letter-controls">
+          <button class="gold-outline-btn" id="skip-typewriter-btn" type="button">
+            Mostrar toda la carta
+          </button>
+          <button class="gold-outline-btn" id="replay-letter-btn" type="button">
+            ✨ Volver a escribir y lanzar estrellas
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Hecho con muchísimo cariño para los 19 de Ichabela ✨🎂 • Amistad de las buenas siempre
+  </footer>
+
+  <!-- Lightbox Modal for Viewing Any Photo Full-Size -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada de foto">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Cerrar foto">✕</button>
+      <img src="" alt="" class="lightbox-img" id="lightbox-img" />
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
